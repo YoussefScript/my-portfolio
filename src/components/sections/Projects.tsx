@@ -19,8 +19,8 @@ const PROJECTS = [
       "Tailwind 4",
       "Shadcn UI",
       "React 19",
-      "MongoDB",  
-      "MongoDB Atlas",  
+      "MongoDB",
+      "MongoDB Atlas",
       "Mongoose",
       "better auth",
       "@dnd-kit for drag-and-drop",
@@ -38,8 +38,8 @@ const PROJECTS = [
       "Next.js 15",
       "Tailwind 4",
       "React.js 19",
-      "PostgreSQL",  
-      "PrismaORM",  
+      "PostgreSQL",
+      "PrismaORM",
       "Neon",
       "NextAuth.js v5",
       "Zod",
@@ -213,7 +213,7 @@ export default function Projects() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
                 whileHover={{ y: -6, scale: 1.01 }}
-                className="group relative overflow-hidden rounded-3xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-white/30 transition-all duration-500 flex flex-col shadow-xl hover:shadow-2xl"
+                className="group relative overflow-hidden rounded-3xl bg-white/4 backdrop-blur-md border border-white/10 hover:border-white/30 transition-all duration-500 flex flex-col shadow-xl hover:shadow-2xl"
               >
                 {/* Dynamic Ambient Theme Glow on Hover */}
                 <div
@@ -231,9 +231,7 @@ export default function Projects() {
                   </div>
 
                   <div className="mb-4">
-                    <h3
-                      className="text-2xl md:text-3xl font-bold text-white transition-colors duration-300"
-                    >
+                    <h3 className="text-2xl md:text-3xl font-bold text-white transition-colors duration-300">
                       {project.title}
                     </h3>
                   </div>

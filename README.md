@@ -1,4 +1,4 @@
-# Youssef Emad Kamel - Portfolio 🚀
+# Youssef Beshay - Portfolio 🚀
 
 A high-performance, visually stunning portfolio website built with the latest technologies. This project showcases a luxury aesthetic with glassmorphism, fluid animations, and a professional user experience.
 
@@ -34,17 +34,20 @@ A high-performance, visually stunning portfolio website built with the latest te
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/YoussefScript/portfolio.git
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Set up environment variables:
    Create a `.env.local` file in the root directory and add your Resend API key:
+
    ```env
    RESEND_API_KEY=your_resend_api_key
    ```
@@ -58,8 +61,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## 📄 License
 
-This project is licensed under the standard copyright of **Youssef Emad Kamel (2026)**. See the `LICENSE` file for details.
+This project is licensed under the standard copyright of **Youssef Beshay (2026)**. See the `LICENSE` file for details.
 
 ---
 
-Developed with ❤️ by [Youssef Emad Kamel](https://github.com/YoussefScript)
+Developed with ❤️ by [Youssef Beshay](https://github.com/YoussefScript)

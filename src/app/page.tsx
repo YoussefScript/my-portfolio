@@ -39,7 +39,7 @@ function PageContent() {
     <div className="relative w-full flex flex-col text-white overflow-hidden">
       {/* Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 z-[60] origin-left"
+        className="fixed top-0 left-0 right-0 h-1 z-60 origin-left"
         style={{
           scaleX,
           backgroundImage: theme.primary,
@@ -62,7 +62,11 @@ function PageContent() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             className="flex items-center gap-3 cursor-pointer group"
-            onClick={() => document.getElementById("home")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document
+                .getElementById("home")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
           >
             <motion.div
               className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shadow-lg border-2"
@@ -71,7 +75,7 @@ function PageContent() {
             >
               <img
                 src="https://avatars.githubusercontent.com/u/250314469?s=400&u=8f1359ded64ae590bb3554a35656de42ba4af941&v=4"
-                alt="Youssef Emad Kamel"
+                alt="Youssef Beshay"
                 className="w-full h-full object-cover"
               />
             </motion.div>
@@ -80,9 +84,11 @@ function PageContent() {
                 className="text-xl font-bold bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300 inline-block"
                 style={{ backgroundImage: theme.secondaryText }}
               >
-                Youssef Emad Kamel
+                Youssef Beshay
               </span>
-              <span className="text-xs text-gray-400 font-medium">Full-Stack Developer</span>
+              <span className="text-xs text-gray-400 font-medium">
+                Full-Stack Developer
+              </span>
             </div>
           </motion.div>
 
