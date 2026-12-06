@@ -22,7 +22,7 @@ const CONTACT_INFO = [
     icon: FaLinkedin,
     label: "LinkedIn",
     value: "Youssef Beshay",
-    href: "https://www.linkedin.com/in/youssefemadkamel/",
+    href: "https://www.linkedin.com/in/youssefbeshay/",
   },
   {
     icon: FaGithub,
