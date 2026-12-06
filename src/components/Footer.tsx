@@ -16,7 +16,7 @@ export default function Footer() {
     },
     {
       icon: FaLinkedin,
-      href: "https://www.linkedin.com/in/youssefemadkamel/",
+      href: "https://www.linkedin.com/in/youssefbeshay/",
       hoverBg: "rgba(10,102,194,0.15)",
       hoverText: "#0a66c2",
     },
