@@ -27,7 +27,7 @@ export default function Hero() {
     },
     {
       icon: FaLinkedin,
-      href: "https://www.linkedin.com/in/youssefemadkamel/",
+      href: "https://www.linkedin.com/in/youssefbeshay/",
       color: "#9ca3af",
       hoverColor: "#0a66c2",
     },
