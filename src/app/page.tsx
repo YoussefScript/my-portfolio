@@ -61,24 +61,13 @@ function PageContent() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center cursor-pointer group"
             onClick={() =>
               document
                 .getElementById("home")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
           >
-            <motion.div
-              className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shadow-lg border-2"
-              style={{ borderColor: theme.primary }}
-              whileHover={{ scale: 1.1 }}
-            >
-              <img
-                src="https://avatars.githubusercontent.com/u/250314469?s=400&u=8f1359ded64ae590bb3554a35656de42ba4af941&v=4"
-                alt="Youssef Beshay"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
             <div className="flex flex-col">
               <span
                 className="text-xl font-bold bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300 inline-block"

@@ -9,10 +9,6 @@ export default function About() {
 
   return (
     <section id="about" className="relative py-24 overflow-hidden">
-      <div
-        className="absolute inset-y-0 left-1/2 w-px bg-white/5"
-        aria-hidden="true"
-      />
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
           <motion.div
@@ -35,27 +31,24 @@ export default function About() {
               className="mb-7 max-w-xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl bg-clip-text text-transparent"
               style={{ backgroundImage: theme.primaryText }}
             >
-              Building with purpose, one idea at a time.
+              Meet the person behind the code.
             </h2>
 
             <div className="space-y-4 text-base leading-8 text-gray-400 sm:text-lg">
               <p>
-                I&apos;m a passionate full-stack developer with a love for
-                creating beautiful, functional web experiences. My journey in
-                web development started with curiosity and has evolved into a
-                dedication to crafting digital solutions that make a difference.
+                I&apos;m a full-stack developer driven by curiosity and a
+                genuine passion for learning. Technology and programming are
+                always evolving, and I enjoy keeping up by exploring new tools,
+                technologies, and technical skills. In my free time, I often
+                experiment with what I&apos;ve learned and look for new ways to
+                broaden my understanding.
               </p>
               <p>
-                When I&apos;m not coding, you&apos;ll find me exploring new
-                technologies, contributing to open-source projects, or learning
-                about the latest trends in web development. I believe in
-                continuous learning and pushing the boundaries of what&apos;s
-                possible on the web.
-              </p>
-              <p>
-                My goal is to bridge the gap between design and development,
-                creating seamless user experiences that are both visually
-                stunning and highly functional.
+                I believe continuous learning is essential to becoming a better
+                developer. It helps me grow, adapt, and bring fresh ideas to
+                every project. I&apos;m always excited to discover something new
+                and use that knowledge to build useful, thoughtful digital
+                experiences.
               </p>
             </div>
           </motion.div>
@@ -65,7 +58,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75, delay: 0.12, ease: "easeOut" }}
             viewport={{ once: true }}
-            className="relative"
+            className="relative mx-auto w-full max-w-104"
           >
             <div
               className="absolute -inset-3 rounded-[28px] opacity-20 blur-xl"
@@ -80,11 +73,11 @@ export default function About() {
                 <span className="h-2 w-2 rounded-full bg-white/10" />
               </div>
 
-              <div className="relative aspect-16/10 overflow-hidden rounded-[18px] bg-black/30">
+              <div className="relative h-148 overflow-hidden rounded-[18px] bg-black/30">
                 <img
                   src="/me.jpg"
                   alt="Portrait"
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </div>
