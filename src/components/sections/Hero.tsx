@@ -90,12 +90,12 @@ export default function Hero() {
             Full-Stack Developer
           </span>
           <span className="block text-white">
-            {"& Creative "}
+            {"Front-End "}
             <span
               className="bg-clip-text text-transparent"
               style={{ backgroundImage: theme.accentText }}
             >
-              Coder
+              Focused
             </span>
           </span>
         </motion.h1>
