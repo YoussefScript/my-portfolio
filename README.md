@@ -1,68 +1,85 @@
-# Youssef Beshay - Portfolio 🚀
+# Youssef Beshay — Developer Portfolio
 
-A high-performance, visually stunning portfolio website built with the latest technologies. This project showcases a luxury aesthetic with glassmorphism, fluid animations, and a professional user experience.
+A bilingual personal portfolio for Youssef Beshay, focused on frontend development and selected full stack projects. Built with Next.js App Router, React, TypeScript, and custom CSS.
 
-## ✨ Features
+## Features
 
-- 🌓 **Dynamic Theming**: Advanced Light/Dark mode with seamless animated transitions and system preference detection.
-- 📱 **Fully Responsive**: Optimized for all devices, from mobile to ultra-wide displays.
-- 🎨 **Premium UI/UX**: Built with a luxury aesthetic using backdrop filters, oklch colors, and Framer Motion.
-- 📧 **Resend Integration**: Secure, server-side contact form handling with professional email delivery.
-- 🛍️ **Project Showcase**: A bold 2-column project grid with live demo and GitHub links.
-- 📊 **Animated Stats**: Dynamic project and technology counters with custom emoji branding.
+- Responsive, glass-inspired dark interface.
+- English and Arabic content with RTL layout support.
+- Floating navigation with active section highlighting and mobile menu.
+- Project cards with live demos, repositories, descriptions, and technology lists.
+- Technology logos from [Simple Icons](https://simpleicons.org/).
+- Contact links for email, WhatsApp, LinkedIn, and GitHub, each with a copy button.
+- Full-screen welcome message that fades away after loading.
+- Reduced-motion support, scroll progress, and back-to-top control.
+- SEO metadata, `robots.txt`, and a sitemap route.
 
-## 🛠️ Technology Stack
+## Requirements
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router & Turbopack)
-- **Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Backend/API**: Next.js Route Handlers
-- **Email Service**: [Resend](https://resend.com/)
-- **Icons**: [React Icons](https://react-icons.github.io/react-icons/) & [Lucide React](https://lucide.dev/)
-- **State Management**: Zustand
-- **Data Fetching**: TanStack Query (React Query)
-- **Validation**: Zod & Typescript
+- Node.js and npm.
 
-## 🚀 Getting Started
+## Getting started
 
-### Prerequisites
+Install the project dependencies:
 
-- Node.js 18.x or higher
-- npm or pnpm
+```bash
+npm install
+```
 
-### Installation
+Start the local development server:
 
-1. Clone the repository:
+```bash
+npm run dev
+```
 
-   ```bash
-   git clone https://github.com/YoussefScript/portfolio.git
-   ```
+Open [http://localhost:3000](http://localhost:3000).
 
-2. Install dependencies:
+## Available scripts
 
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run start    # Serve the production build
+npm run lint     # Run ESLint
+```
 
-3. Set up environment variables:
-   Create a `.env.local` file in the root directory and add your Resend API key:
+## Project structure
 
-   ```env
-   RESEND_API_KEY=your_resend_api_key
-   ```
+```text
+src/
+├── app/
+│   ├── globals.css          # Site styles and responsive layouts
+│   ├── layout.tsx           # Root layout and SEO metadata
+│   ├── page.tsx             # Portfolio route
+│   ├── robots.ts            # Robots metadata route
+│   └── sitemap.ts           # Sitemap metadata route
+├── components/portfolio/
+│   ├── portfolio-app.tsx    # Navigation, preferences, and page composition
+│   ├── profile-sections.tsx # Hero and experience section
+│   └── project-sections.tsx # Skills, projects, and contact sections
+└── data/
+    └── portfolio.ts         # Projects, skills, links, and translations
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+public/
+└── img.jpg                 # Portrait served at its original quality
+```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Updating portfolio content
 
-## 📄 License
+Edit [`src/data/portfolio.ts`](src/data/portfolio.ts) to update project descriptions, technology lists, live links, contact details, skills, or English and Arabic copy. Add a portrait in `public/` and update the image source in `src/components/portfolio/profile-sections.tsx` if you want to change it.
 
-This project is licensed under the standard copyright of **Youssef Beshay (2026)**. See the `LICENSE` file for details.
+The portrait uses Next.js Image with optimization disabled so the original local file is served without resizing or format conversion.
 
----
+## Sitemap configuration
 
-Developed with ❤️ by [Youssef Beshay](https://github.com/YoussefScript)
+Set `NEXT_PUBLIC_SITE_URL` to the public site URL at build time to populate `sitemap.xml`:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
+
+The production URL is not hardcoded in the source.
+
+## Contact behavior
+
+Contact cards open the corresponding email or profile link. Their copy buttons copy the displayed email, phone number, or profile URL to the clipboard. No email service or API credentials are required.

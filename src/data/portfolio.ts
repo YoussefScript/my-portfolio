@@ -1,0 +1,128 @@
+export type Language = "en" | "ar";
+export type Project = {
+    title: string;
+    titleAr: string;
+    category: "Frontend" | "Full Stack";
+    description: string;
+    descriptionAr: string;
+    technologies: string[];
+    demo: string;
+    repository: string;
+};
+
+/** Verified project details supplied by Youssef. Keep display copy and links here. */
+export const projects: Project[] = [
+    {
+        title: "Job Application Tracker Kanban Dashboard",
+        titleAr: "لوحة متابعة طلبات التوظيف",
+        category: "Full Stack",
+        description: "A responsive Kanban job tracker for managing applications across stages, with notes, tags, and drag-and-drop columns.",
+        descriptionAr: "لوحة كانبان متجاوبة لمتابعة طلبات التوظيف عبر مراحلها، مع الملاحظات والوسوم وإمكانية نقل البطاقات بالسحب والإفلات.",
+        technologies: ["Next.js 16", "React 19", "Tailwind CSS 4", "Shadcn UI", "MongoDB", "Mongoose", "Better Auth", "@dnd-kit"],
+        demo: "https://job-application-tracker-nu-two.vercel.app/",
+        repository: "https://github.com/YoussefScript/job-application-tracker",
+    },
+    {
+        title: "Event Planner",
+        titleAr: "منظم الفعاليات",
+        category: "Full Stack",
+        description: "A full stack event planning application built with Next.js, Prisma, PostgreSQL, and NextAuth.js.",
+        descriptionAr: "تطبيق متكامل لتخطيط الفعاليات، مبني باستخدام Next.js وPrisma وPostgreSQL وNextAuth.js.",
+        technologies: ["Next.js 15", "React 19", "Tailwind CSS 4", "PostgreSQL", "Prisma", "Neon", "NextAuth.js v5", "Zod"],
+        demo: "https://event-planner-theta-ochre.vercel.app/",
+        repository: "https://github.com/YoussefScript/event-planner",
+    },
+    {
+        title: "E-Commerce Admin Dashboard",
+        titleAr: "لوحة إدارة متجر إلكتروني",
+        category: "Full Stack",
+        description: "A high-performance admin dashboard for managing multiple stores, products, and analytics, with Stripe payments and Clerk authentication.",
+        descriptionAr: "لوحة إدارة عالية الأداء للتحكم في متاجر متعددة ومنتجاتها وتحليلاتها، مع مدفوعات Stripe ومصادقة Clerk.",
+        technologies: ["Next.js 16", "Tailwind CSS 4", "Prisma", "Zod", "Zustand", "Clerk", "Stripe"],
+        demo: "https://ecommerce-admin-inky-alpha.vercel.app/",
+        repository: "https://github.com/YoussefScript/ecommerce-admin",
+    },
+    {
+        title: "E-Commerce Store",
+        titleAr: "متجر إلكتروني",
+        category: "Frontend",
+        description: "A luxury storefront with a cinematic interface, smooth interactions, a persistent Zustand cart, and Stripe checkout.",
+        descriptionAr: "واجهة متجر فاخرة بتصميم سينمائي وتفاعلات سلسة وسلة مشتريات مستمرة باستخدام Zustand ودفع آمن عبر Stripe.",
+        technologies: ["Next.js 16", "Tailwind CSS 4", "Zod", "Prisma", "Zustand", "Clerk", "Stripe"],
+        demo: "https://ecommerce-store-psi-rust.vercel.app/",
+        repository: "https://github.com/YoussefScript/ecommerce-store",
+    },
+    {
+        title: "SaaS Landing Page",
+        titleAr: "صفحة هبوط لخدمة SaaS",
+        category: "Frontend",
+        description: "A responsive UX and UI website built with React and Vite, with smooth interactions and a polished user experience.",
+        descriptionAr: "موقع متجاوب لتجربة المستخدم والواجهة، مبني باستخدام React وVite، مع تفاعلات سلسة وتجربة مصقولة.",
+        technologies: ["React", "Vite", "Tailwind CSS"],
+        demo: "https://modern-ux-ui-landing-page.vercel.app/",
+        repository: "https://github.com/YoussefScript/modern-ux-ui-landing-page",
+    },
+    {
+        title: "SkyCast Weather Dashboard",
+        titleAr: "لوحة الطقس SkyCast",
+        category: "Frontend",
+        description: "A weather application with interactive maps and real-time geocoding, glassmorphic UI, and detailed solar information.",
+        descriptionAr: "تطبيق طقس بخرائط تفاعلية وتحديد مواقع فوري وواجهة زجاجية وتفاصيل شمسية متعددة.",
+        technologies: ["React 19", "Vite", "Tailwind CSS 4", "Zod", "TanStack Query"],
+        demo: "https://skycast-beige-delta.vercel.app/",
+        repository: "https://github.com/YoussefScript/Weather-React-DashBoard",
+    },
+];
+
+// Update categories and technologies here; the UI renders icons from each technology name.
+export const skillGroups = [
+    { name: "Frontend", nameAr: "واجهات أمامية", items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Zod", "TanStack Query", "Zustand"] },
+    { name: "Backend", nameAr: "الخلفية", items: ["Node.js", "NestJS", "Better Auth", "PostgreSQL", "MongoDB"] },
+    { name: "Tools & Workflow", nameAr: "الأدوات وسير العمل", items: ["Git", "GitHub", "Postman"] },
+];
+
+// copyValue is the useful address/number/URL copied by each contact card's copy button.
+export const contactLinks = [
+    { label: "Email", value: "youssef1362009kamel@gmail.com", copyValue: "youssef1362009kamel@gmail.com", href: "mailto:youssef1362009kamel@gmail.com", icon: "mail" },
+    { label: "WhatsApp", value: "+20 155 335 6036", copyValue: "+201553356036", href: "https://wa.me/201553356036", icon: "whatsapp" },
+    { label: "LinkedIn", value: "Youssef Beshay", copyValue: "https://www.linkedin.com/in/youssefbeshay/", href: "https://www.linkedin.com/in/youssefbeshay/", icon: "linkedin" },
+    { label: "GitHub", value: "YoussefScript", copyValue: "https://github.com/YoussefScript", href: "https://github.com/YoussefScript", icon: "github" },
+] as const;
+
+// English and Arabic use the same keys so every visible section can switch languages together.
+export const content = {
+    en: {
+        nav: ["Home", "About", "Skills", "Projects", "Contact"],
+        welcome: "Welcome to my portfolio",
+        hello: "Hi, I’m", name: "Youssef Beshay.", role: "Frontend Developer",
+        intro: "I build thoughtful, responsive web experiences with a focus on clean interfaces, maintainable code, and the details that make products feel right.",
+        work: "Explore my work", talk: "Let’s talk", scroll: "SCROLL TO EXPLORE", about: "Experience",
+        aboutText: "I’m Youssef Beshay, a 17-year-old frontend developer currently in my second year of secondary school. Over the past two years, I’ve built responsive websites and modern interfaces with React and Next.js. I enjoy taking an idea from an early concept to a clear, useful experience, paying attention to interaction details, accessibility, and code that is easy to maintain. I’m also gaining hands-on experience with full stack tools including Node.js, PostgreSQL, and MongoDB.",
+        experienceStatus: "Currently freelancing",
+        experienceRole: "Frontend Developer",
+        skills: "Tools I work with", projects: "Selected projects", projectHint: "A selection of frontend and full stack work.",
+        demo: "Live demo", repository: "Source code",
+        contact: "Have an idea?", contactText: "Choose a channel and tell me what you’re building.",
+        copyAction: "Copy contact detail", copied: "Copied", copyFailed: "Copy failed",
+        footer: "© 2026 Youssef Beshay", top: "Back to top",
+        category: { Frontend: "Frontend", "Full Stack": "Full stack" },
+    },
+    ar: {
+        nav: ["الرئيسية", "نبذة", "المهارات", "المشاريع", "تواصل"],
+        welcome: "مرحباً بك في معرض أعمالي",
+        hello: "مرحباً، أنا", name: "يوسف بشاي.", role: "مطور واجهات أمامية",
+        intro: "أبني تجارب ويب متجاوبة ومدروسة، مع التركيز على الواجهات الواضحة والكود المنظم والتفاصيل التي تجعل المنتج مميزاً.",
+        work: "استكشف أعمالي", talk: "لنتحدث", scroll: "تصفح الموقع", about: "الخبرة",
+        aboutText: "أنا يوسف بشاي، مطور واجهات أمامية أبلغ من العمر ١٧ عاماً وأدرس في الصف الثاني من المرحلة الثانوية. خلال العامين الماضيين، عملت على بناء مواقع متجاوبة وواجهات حديثة باستخدام React وNext.js. أستمتع بتحويل الفكرة الأولية إلى تجربة واضحة ومفيدة، مع الاهتمام بالتفاعلات وسهولة الوصول وتنظيم الكود وقابليته للصيانة. كما أكتسب خبرة عملية في أدوات التطوير المتكامل مثل Node.js وPostgreSQL وMongoDB.",
+        experienceStatus: "أعمل حالياً بشكل مستقل",
+        experienceRole: "مطور واجهات أمامية",
+        skills: "التقنيات التي أستخدمها", projects: "مشاريع مختارة", projectHint: "مجموعة من مشاريع الواجهات والتطوير المتكامل.",
+        demo: "الموقع المباشر", repository: "الكود المصدري",
+        contact: "هل لديك فكرة؟", contactText: "اختر وسيلة التواصل وأخبرني عما تعمل عليه.",
+        copyAction: "نسخ بيانات التواصل", copied: "تم النسخ", copyFailed: "تعذر النسخ",
+        footer: "© ٢٠٢٦ يوسف بشاي", top: "العودة للأعلى",
+        category: { Frontend: "واجهات أمامية", "Full Stack": "تطوير متكامل" },
+    },
+} as const;
+
+export type Copy = (typeof content)[Language];
