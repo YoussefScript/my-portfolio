@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     title: "Youssef Beshay — Frontend & Full Stack Developer",
     description: "Youssef Beshay is a frontend developer building thoughtful, responsive web experiences with React, Next.js, and modern full stack technologies.",
     openGraph: {
-        title: "Youssef Beshay — Frontend & Full Stack Developer",
+        title: "Youssef Beshay — Frontend Developer",
         description: "Thoughtful, responsive web experiences built with React, Next.js, and modern full stack technologies.",
         type: "website",
     },
