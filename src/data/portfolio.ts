@@ -45,7 +45,7 @@ export const projects: Project[] = [
     {
         title: "E-Commerce Store",
         titleAr: "متجر إلكتروني",
-        category: "Frontend",
+        category: "Full Stack",
         description: "A luxury storefront with a cinematic interface, smooth interactions, a persistent Zustand cart, and Stripe checkout.",
         descriptionAr: "واجهة متجر فاخرة بتصميم سينمائي وتفاعلات سلسة وسلة مشتريات مستمرة باستخدام Zustand ودفع آمن عبر Stripe.",
         technologies: ["Next.js 16", "Tailwind CSS 4", "Zod", "Prisma", "Zustand", "Clerk", "Stripe"],
