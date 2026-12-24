@@ -3,7 +3,7 @@ import "./globals.css";
 
 // Shared metadata applies to the single-page portfolio and its social previews.
 export const metadata: Metadata = {
-    title: "Youssef Beshay — Frontend Developer",
+    title: "Youssef Beshay",
     description: "Youssef Beshay is a frontend developer building thoughtful, responsive web experiences with React, Next.js, and modern full stack technologies.",
     openGraph: {
         title: "Youssef Beshay — Frontend Developer",
