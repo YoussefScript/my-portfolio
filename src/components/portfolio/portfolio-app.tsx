@@ -27,7 +27,6 @@ export function PortfolioApp() {
     const [activeSection, setActiveSection] = useState("home");
     const [progress, setProgress] = useState(0);
     const [showTop, setShowTop] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
     const [welcomePhase, setWelcomePhase] = useState<"show" | "fade" | "gone">("show");
     const copy = content[language];
 
@@ -96,7 +95,7 @@ export function PortfolioApp() {
                     >
                         Youssef Beshay
                     </a>
-                    <div className={`nav-links${menuOpen ? " open" : ""}`}>
+                    <div className="nav-links">
                         {copy.nav.map((label, index) => {
                             const id = sectionIds[index];
 
@@ -106,9 +105,12 @@ export function PortfolioApp() {
                                     className={
                                         activeSection === id ? "active" : ""
                                     }
+                                    aria-current={
+                                        activeSection === id ? "location" : undefined
+                                    }
                                     href={`#${id}`}
-                                    onClick={() => setMenuOpen(false)}
                                 >
+                                    <NavIcon section={id} />
                                     {label}
                                 </a>
                             );
@@ -129,15 +131,6 @@ export function PortfolioApp() {
                             <span className={language === "ar" ? "selected" : ""}>AR</span>
                             <i>/</i>
                             <span className={language === "en" ? "selected" : ""}>EN</span>
-                        </button>
-                        <button
-                            className="menu-btn"
-                            aria-expanded={menuOpen}
-                            aria-label="Toggle navigation"
-                            onClick={() => setMenuOpen(!menuOpen)}
-                        >
-                            <span />
-                            <span />
                         </button>
                     </div>
                 </nav>
@@ -171,11 +164,29 @@ export function PortfolioApp() {
                     role="status"
                     aria-live="polite"
                 >
+                    <div className="welcome-fireworks" aria-hidden="true" />
                     <span className="welcome-mark">✳</span>
                     <p>{copy.welcome}</p>
                     <span className="welcome-rule" />
                 </div>
             )}
         </main>
+    );
+}
+
+/** Compact SVGs appear in the mobile dock; desktop links keep their existing text-only layout. */
+function NavIcon({ section }: { section: string }) {
+    const icons = {
+        home: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />,
+        about: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
+        skills: <><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-9-4 10" /></>,
+        projects: <><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z" /></>,
+        contact: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+    } as const;
+
+    return (
+        <svg className="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+            {icons[section as keyof typeof icons]}
+        </svg>
     );
 }

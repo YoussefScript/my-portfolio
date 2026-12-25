@@ -6,6 +6,7 @@ export type Project = {
     description: string;
     descriptionAr: string;
     technologies: string[];
+    screenshots: string[];
     demo: string;
     repository: string;
 };
@@ -19,6 +20,7 @@ export const projects: Project[] = [
         description: "A responsive Kanban job tracker for managing applications across stages, with notes, tags, and drag-and-drop columns.",
         descriptionAr: "لوحة كانبان متجاوبة لمتابعة طلبات التوظيف عبر مراحلها، مع الملاحظات والوسوم وإمكانية نقل البطاقات بالسحب والإفلات.",
         technologies: ["Next.js 16", "React 19", "Tailwind CSS 4", "Shadcn UI", "MongoDB", "Mongoose", "Better Auth", "@dnd-kit"],
+        screenshots: ["/projects images/job app/1.png", "/projects images/job app/2.png", "/projects images/job app/3.webp", "/projects images/job app/4.webp"],
         demo: "https://job-application-tracker-nu-two.vercel.app/",
         repository: "https://github.com/YoussefScript/job-application-tracker",
     },
@@ -29,6 +31,7 @@ export const projects: Project[] = [
         description: "A full stack event planning application built with Next.js, Prisma, PostgreSQL, and NextAuth.js.",
         descriptionAr: "تطبيق متكامل لتخطيط الفعاليات، مبني باستخدام Next.js وPrisma وPostgreSQL وNextAuth.js.",
         technologies: ["Next.js 15", "React 19", "Tailwind CSS 4", "PostgreSQL", "Prisma", "Neon", "NextAuth.js v5", "Zod"],
+        screenshots: ["/projects images/event plan/1.png", "/projects images/event plan/2.png", "/projects images/event plan/3.png", "/projects images/event plan/4.png"],
         demo: "https://event-planner-theta-ochre.vercel.app/",
         repository: "https://github.com/YoussefScript/event-planner",
     },
@@ -39,6 +42,7 @@ export const projects: Project[] = [
         description: "A high-performance admin dashboard for managing multiple stores, products, and analytics, with Stripe payments and Clerk authentication.",
         descriptionAr: "لوحة إدارة عالية الأداء للتحكم في متاجر متعددة ومنتجاتها وتحليلاتها، مع مدفوعات Stripe ومصادقة Clerk.",
         technologies: ["Next.js 16", "Tailwind CSS 4", "Prisma", "Zod", "Zustand", "Clerk", "Stripe"],
+        screenshots: ["/projects images/e commerce admin/1.png", "/projects images/e commerce admin/2.png", "/projects images/e commerce admin/3.png", "/projects images/e commerce admin/4.png"],
         demo: "https://ecommerce-admin-inky-alpha.vercel.app/",
         repository: "https://github.com/YoussefScript/ecommerce-admin",
     },
@@ -49,6 +53,7 @@ export const projects: Project[] = [
         description: "A luxury storefront with a cinematic interface, smooth interactions, a persistent Zustand cart, and Stripe checkout.",
         descriptionAr: "واجهة متجر فاخرة بتصميم سينمائي وتفاعلات سلسة وسلة مشتريات مستمرة باستخدام Zustand ودفع آمن عبر Stripe.",
         technologies: ["Next.js 16", "Tailwind CSS 4", "Zod", "Prisma", "Zustand", "Clerk", "Stripe"],
+        screenshots: ["/projects images/ecomrcce store front/1.png", "/projects images/ecomrcce store front/2.png", "/projects images/ecomrcce store front/3.png", "/projects images/ecomrcce store front/4.png", "/projects images/ecomrcce store front/5.png"],
         demo: "https://ecommerce-store-psi-rust.vercel.app/",
         repository: "https://github.com/YoussefScript/ecommerce-store",
     },
@@ -59,6 +64,7 @@ export const projects: Project[] = [
         description: "A responsive UX and UI website built with React and Vite, with smooth interactions and a polished user experience.",
         descriptionAr: "موقع متجاوب لتجربة المستخدم والواجهة، مبني باستخدام React وVite، مع تفاعلات سلسة وتجربة مصقولة.",
         technologies: ["React", "Vite", "Tailwind CSS"],
+        screenshots: ["/projects images/saas landing page/1.png", "/projects images/saas landing page/2.png", "/projects images/saas landing page/3.png", "/projects images/saas landing page/4.png"],
         demo: "https://modern-ux-ui-landing-page.vercel.app/",
         repository: "https://github.com/YoussefScript/modern-ux-ui-landing-page",
     },
@@ -69,6 +75,7 @@ export const projects: Project[] = [
         description: "A weather application with interactive maps and real-time geocoding, glassmorphic UI, and detailed solar information.",
         descriptionAr: "تطبيق طقس بخرائط تفاعلية وتحديد مواقع فوري وواجهة زجاجية وتفاصيل شمسية متعددة.",
         technologies: ["React 19", "Vite", "Tailwind CSS 4", "Zod", "TanStack Query"],
+        screenshots: ["/projects images/weather dashboard/1.png", "/projects images/weather dashboard/2.png", "/projects images/weather dashboard/3.png", "/projects images/weather dashboard/4.png"],
         demo: "https://skycast-beige-delta.vercel.app/",
         repository: "https://github.com/YoussefScript/Weather-React-DashBoard",
     },
@@ -76,8 +83,8 @@ export const projects: Project[] = [
 
 // Update categories and technologies here; the UI renders icons from each technology name.
 export const skillGroups = [
-    { name: "Frontend", nameAr: "واجهات أمامية", items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Zod", "TanStack Query", "Zustand"] },
-    { name: "Backend", nameAr: "الخلفية", items: ["Node.js", "NestJS", "Better Auth", "PostgreSQL", "MongoDB"] },
+    { name: "Frontend", nameAr: "واجهات أمامية", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Shadcn UI", "React Router", "TanStack Query", "Zustand"] },
+    { name: "Backend", nameAr: "الخلفية", items: ["NestJS", "PostgreSQL", "MongoDB", "Prisma", "Mongoose", "Zod", "Clerk", "Better Auth"] },
     { name: "Tools & Workflow", nameAr: "الأدوات وسير العمل", items: ["Git", "GitHub", "Postman"] },
 ];
 
@@ -100,8 +107,9 @@ export const content = {
         aboutText: "I’m Youssef Beshay, a 17-year-old frontend developer currently in my second year of secondary school. Over the past two years, I’ve built responsive websites and modern interfaces with React and Next.js. I enjoy taking an idea from an early concept to a clear, useful experience, paying attention to interaction details, accessibility, and code that is easy to maintain. I’m also gaining hands-on experience with full stack tools including Node.js, PostgreSQL, and MongoDB.",
         experienceStatus: "Currently freelancing",
         experienceRole: "Frontend Developer",
-        skills: "Tools I work with", projects: "Selected projects", projectHint: "A selection of frontend and full stack work.",
+        skills: "Tools I work with", projects: "Selected projects", projectHint: "A selection of frontend and full stack work.", projectFiltersLabel: "Filter projects by category", allProjects: "All",
         demo: "Live demo", repository: "Source code",
+        previewLabel: "Project preview", previewImage: "Screenshot", openPreview: "Open full screen", closePreview: "Close preview", previousImage: "Previous screenshot", nextImage: "Next screenshot", chooseImage: "Choose screenshot",
         contact: "Have an idea?", contactText: "Choose a channel and tell me what you’re building.",
         copyAction: "Copy contact detail", copied: "Copied", copyFailed: "Copy failed",
         footer: "© 2026 Youssef Beshay", top: "Back to top",
@@ -116,8 +124,9 @@ export const content = {
         aboutText: "أنا يوسف بشاي، مطور واجهات أمامية أبلغ من العمر ١٧ عاماً وأدرس في الصف الثاني من المرحلة الثانوية. خلال العامين الماضيين، عملت على بناء مواقع متجاوبة وواجهات حديثة باستخدام React وNext.js. أستمتع بتحويل الفكرة الأولية إلى تجربة واضحة ومفيدة، مع الاهتمام بالتفاعلات وسهولة الوصول وتنظيم الكود وقابليته للصيانة. كما أكتسب خبرة عملية في أدوات التطوير المتكامل مثل Node.js وPostgreSQL وMongoDB.",
         experienceStatus: "أعمل حالياً بشكل مستقل",
         experienceRole: "مطور واجهات أمامية",
-        skills: "التقنيات التي أستخدمها", projects: "مشاريع مختارة", projectHint: "مجموعة من مشاريع الواجهات والتطوير المتكامل.",
+        skills: "التقنيات التي أستخدمها", projects: "مشاريع مختارة", projectHint: "مجموعة من مشاريع الواجهات والتطوير المتكامل.", projectFiltersLabel: "تصفية المشاريع حسب النوع", allProjects: "الكل",
         demo: "الموقع المباشر", repository: "الكود المصدري",
+        previewLabel: "معاينة المشروع", previewImage: "لقطة شاشة", openPreview: "فتح بملء الشاشة", closePreview: "إغلاق المعاينة", previousImage: "الصورة السابقة", nextImage: "الصورة التالية", chooseImage: "اختيار لقطة الشاشة",
         contact: "هل لديك فكرة؟", contactText: "اختر وسيلة التواصل وأخبرني عما تعمل عليه.",
         copyAction: "نسخ بيانات التواصل", copied: "تم النسخ", copyFailed: "تعذر النسخ",
         footer: "© ٢٠٢٦ يوسف بشاي", top: "العودة للأعلى",

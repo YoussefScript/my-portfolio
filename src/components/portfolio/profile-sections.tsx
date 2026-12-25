@@ -94,7 +94,6 @@ export function AboutSection({ copy }: { copy: Copy }) {
                         <div className="freelance-entry-copy">
                             <span>{copy.experienceStatus}</span>
                             <h3>{copy.experienceRole}</h3>
-                            <p>React.js · Next.js · Tailwind.css</p>
                         </div>
                     </article>
                 </div>
