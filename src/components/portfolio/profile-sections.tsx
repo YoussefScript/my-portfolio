@@ -88,7 +88,19 @@ export function AboutSection({ copy }: { copy: Copy }) {
                     title={copy.about}
                 />
                 <div className="about-layout">
-                    <p className="about-copy">{copy.aboutText}</p>
+                    <div className="about-profile">
+                        <p className="about-copy">{copy.aboutText}</p>
+                        <dl className="about-stats" aria-label={copy.statsLabel}>
+                            <div className="about-stat">
+                                <dt>2+</dt>
+                                <dd>{copy.yearsExperienceLabel}</dd>
+                            </div>
+                            <div className="about-stat">
+                                <dt>6+</dt>
+                                <dd>{copy.projectsCompletedLabel}</dd>
+                            </div>
+                        </dl>
+                    </div>
                     <article className="experience-timeline">
                         <span className="experience-timeline-marker" aria-hidden="true" />
                         <div className="experience-timeline-copy">
