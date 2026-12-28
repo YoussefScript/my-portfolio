@@ -97,18 +97,45 @@ export const contactLinks = [
 ] as const;
 
 // English and Arabic use the same keys so every visible section can switch languages together.
+export type ExperienceEntry = {
+    role: string;
+    roleAr: string;
+    organization: string;
+    organizationAr: string;
+    startMonth: string;
+    endMonth?: string;
+    description?: string;
+    descriptionAr?: string;
+    logo: "freelance" | "webnabt";
+};
+
+export const experiences: ExperienceEntry[] = [
+    {
+        role: "Front End Web Developer",
+        roleAr: "مطور واجهات ويب أمامية",
+        organization: "WebNabt · Remote",
+        organizationAr: "WebNabt · عن بُعد",
+        startMonth: "2026-12",
+        logo: "webnabt",
+    },
+    {
+        role: "Full Stack Web Developer",
+        roleAr: "مطور ويب Full Stack",
+        organization: "Freelance · Self-employed",
+        organizationAr: "عمل حر · مستقل",
+        startMonth: "2025-01",
+        endMonth: "2026-12",
+        logo: "freelance",
+    },
+];
 export const content = {
     en: {
         nav: ["Home", "About", "Skills", "Projects", "Contact"],
         welcome: "Welcome to my portfolio",
-        hello: "Hi, I’m", name: "Youssef Beshay.", role: "Full Stack Developer",
+        hello: "Hi, I’m", name: "Youssef Beshay.", role: "Full Stack Web Developer",
         intro: "I build thoughtful, responsive web experiences with a focus on clean interfaces, maintainable code, and the details that make products feel right.",
         work: "Explore my work", talk: "Let’s talk", scroll: "SCROLL TO EXPLORE", about: "Experience",
         aboutText: "I am Youssef Beshay, a 17-year-old full stack developer in my second year of high school with over two years of experience in building modern web applications with Next.js, bringing together responsive interfaces and the functionality behind them. I am also working to deepen my backend skills with Node.js, NestJS, and other server-side technologies, so I can build more complete applications and grow into a stronger full stack developer.",
-        experienceStatus: "Freelance · Self-employed",
-        experienceRole: "Full Stack Developer",
-        experiencePeriod: "Jan 2025 – Present · 2+ yrs",
-        experienceDescription: "Building web applications with Next.js and developing my full stack experience through independent work.",
         statsLabel: "At a glance",
         yearsExperienceLabel: "Years of Experience",
         projectsCompletedLabel: "Projects Completed",
@@ -127,10 +154,6 @@ export const content = {
         intro: "أبني تجارب ويب متجاوبة ومدروسة، مع التركيز على الواجهات الواضحة والكود المنظم والتفاصيل التي تجعل المنتج مميزاً.",
         work: "استكشف أعمالي", talk: "لنتحدث", scroll: "تصفح الموقع", about: "الخبرة",
         aboutText: "أنا يوسف بشاي، مطور Full Stack أبلغ من العمر ١٧ عاماً وأدرس في الصف الثاني الثانوي، ولدي خبرة تزيد على عامين في بناء تطبيقات ويب حديثة باستخدام Next.js، تجمع بين الواجهات المتجاوبة والوظائف التي يحتاجها التطبيق. كما أعمل على تعميق مهاراتي في الباك إند باستخدام Node.js وNestJS وغيرها من تقنيات الخوادم، حتى أتمكن من بناء تطبيقات أكثر تكاملاً والتطور كمطور Full Stack أقوى.",
-        experienceStatus: "عمل مستقل",
-        experienceRole: "Full Stack Developer",
-        experiencePeriod: "+يناير ٢٠٢٥ – الآن · سنتان",
-        experienceDescription: "أطوّر تطبيقات ويب باستخدام Next.js وأواصل بناء خبرتي في تطوير التطبيقات المتكاملة من خلال العمل المستقل.",
         statsLabel: "نبذة بالأرقام",
         yearsExperienceLabel: "سنوات الخبرة",
         projectsCompletedLabel: "المشاريع المكتملة",

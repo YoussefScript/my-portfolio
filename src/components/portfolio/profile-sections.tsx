@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { Copy } from "@/data/portfolio";
+import { useEffect, useState } from "react";
+import { experiences, type Copy, type Language } from "@/data/portfolio";
 
 type SectionHeadingProps = {
     number: string;
@@ -77,8 +78,47 @@ export function HeroSection({ copy }: HeroSectionProps) {
     );
 }
 
-export function AboutSection({ copy }: { copy: Copy }) {
-    // The paragraph carries profile details; the adjacent single timeline entry shows current freelance work.
+function formatExperienceDuration(start: Date, end: Date, isArabic: boolean) {
+    const months = Math.max(
+        1,
+        (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+            end.getUTCMonth() - start.getUTCMonth() +
+            1,
+    );
+    const number = (value: number) => new Intl.NumberFormat(isArabic ? "ar" : "en", { maximumFractionDigits: 1 }).format(value);
+
+    if (months < 12) {
+        const monthLabel = isArabic
+            ? months === 1 ? "شهر" : months === 2 ? "شهران" : "أشهر"
+            : months === 1 ? "mo" : "mos";
+        return `${number(months)} ${monthLabel}`;
+    }
+
+    const years = Math.floor(months / 6) / 2;
+    const yearLabel = isArabic
+        ? years === 1 ? "سنة" : years === 2 ? "سنتان" : "سنوات"
+        : years === 1 ? "yr" : "yrs";
+    return `${number(years)} ${yearLabel}`;
+}
+export function AboutSection({ copy, language }: { copy: Copy; language: Language }) {
+    const [currentDate, setCurrentDate] = useState<Date | null>(null);
+
+    useEffect(() => {
+        let timer: number;
+        const scheduleNextMonth = () => {
+            const now = new Date();
+            const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+            timer = window.setTimeout(() => {
+                setCurrentDate(new Date());
+                scheduleNextMonth();
+            }, nextMonth.getTime() - now.getTime() + 50);
+        };
+
+        queueMicrotask(() => setCurrentDate(new Date()));
+        scheduleNextMonth();
+        return () => window.clearTimeout(timer);
+    }, []);
+    // The About paragraph and metrics sit beside the work experience timeline.
     return (
         <section id="about" className="content-section about-section">
             <div className="shell">
@@ -101,15 +141,43 @@ export function AboutSection({ copy }: { copy: Copy }) {
                             </div>
                         </dl>
                     </div>
-                    <article className="experience-timeline">
-                        <span className="experience-timeline-marker" aria-hidden="true" />
-                        <div className="experience-timeline-copy">
-                            <h3>{copy.experienceRole}</h3>
-                            <p className="experience-company">{copy.experienceStatus}</p>
-                            <p className="experience-period">{copy.experiencePeriod}</p>
-                            <p>{copy.experienceDescription}</p>
-                        </div>
-                    </article>
+                    <div className="experience-list">
+                        {experiences.map((experience) => {
+                            const isArabic = language === "ar";
+                            const start = new Date(`${experience.startMonth}-01T00:00:00Z`);
+                            const end = experience.endMonth
+                                ? new Date(`${experience.endMonth}-01T00:00:00Z`)
+                                : currentDate ?? start;
+                            const duration = formatExperienceDuration(start, end, isArabic);
+                            const dateFormat = new Intl.DateTimeFormat(isArabic ? "ar" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+                            const period = `${dateFormat.format(start)} – ${experience.endMonth ? dateFormat.format(end) : isArabic ? "الآن" : "Present"}`;
+
+                            return (
+                                <article className="experience-timeline" key={`${experience.organization}-${experience.startMonth}`}>
+                                    <span className="experience-company-logo" aria-hidden="true">
+                                        {experience.logo === "webnabt" ? (
+                                            <Image src="/webnabt_logo.jpg" alt="" width={42} height={42} />
+                                        ) : (
+                                            <svg viewBox="0 0 24 24"><path d="M4 8h16a2 2 0 0 1 2 2v9H2v-9a2 2 0 0 1 2-2Zm4 0V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-14 5h20m-13 0v2h6v-2" /></svg>
+                                        )}
+                                    </span>
+                                    <div className="experience-timeline-copy">
+                                        <div className="experience-role-row">
+    <h3>{isArabic ? experience.roleAr : experience.role}</h3>
+    {!experience.endMonth && (
+        <span className="experience-present">{isArabic ? "حاليًا" : "Present"}</span>
+    )}
+</div>
+                                        <p className="experience-company">{isArabic ? experience.organizationAr : experience.organization}</p>
+                                        <p className="experience-period">{period} · {duration}</p>
+                                        {(isArabic ? experience.descriptionAr : experience.description) && (
+                                            <p>{isArabic ? experience.descriptionAr : experience.description}</p>
+                                        )}
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
         </section>

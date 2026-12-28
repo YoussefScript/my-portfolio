@@ -168,7 +168,7 @@ export function PortfolioApp() {
 
             {/* Section content is split into focused components; this shell handles shared state. */}
             <HeroSection copy={copy} />
-            <AboutSection copy={copy} />
+            <AboutSection copy={copy} language={language} />
             <SkillsSection copy={copy} language={language} />
             <ProjectSection copy={copy} language={language} />
             <ContactSection copy={copy} language={language} />
