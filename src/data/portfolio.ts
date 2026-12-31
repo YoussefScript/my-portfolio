@@ -144,7 +144,7 @@ export const content = {
         previewLabel: "Project preview", previewImage: "Screenshot", openPreview: "Open full screen", closePreview: "Close preview", previousImage: "Previous screenshot", nextImage: "Next screenshot", chooseImage: "Choose screenshot",
         contact: "Have an idea?", contactText: "Choose a channel and tell me what you’re building.",
         copyAction: "Copy contact detail", copied: "Copied", copyFailed: "Copy failed",
-        footer: "© 2026 Youssef Beshay", top: "Back to top",
+        footer: "Youssef Beshay", top: "Back to top",
         category: { Frontend: "Frontend", "Full Stack": "Full stack" },
     },
     ar: {
@@ -162,7 +162,7 @@ export const content = {
         previewLabel: "معاينة المشروع", previewImage: "لقطة شاشة", openPreview: "فتح بملء الشاشة", closePreview: "إغلاق المعاينة", previousImage: "الصورة السابقة", nextImage: "الصورة التالية", chooseImage: "اختيار لقطة الشاشة",
         contact: "هل لديك فكرة؟", contactText: "اختر وسيلة التواصل وأخبرني عما تعمل عليه.",
         copyAction: "نسخ بيانات التواصل", copied: "تم النسخ", copyFailed: "تعذر النسخ",
-        footer: "© ٢٠٢٦ يوسف بشاي", top: "العودة للأعلى",
+        footer: "يوسف بشاي", top: "العودة للأعلى",
         category: { Frontend: "واجهات أمامية", "Full Stack": "تطوير متكامل" },
     },
 } as const;

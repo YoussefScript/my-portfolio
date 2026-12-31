@@ -25,12 +25,17 @@ const sectionIds = [
 export function PortfolioApp() {
     const [language, setLanguage] = useState<Language>("en");
     const [theme, setTheme] = useState<"dark" | "light">("dark");
+    const [copyrightYear, setCopyrightYear] = useState<number | null>(null);
     const [activeSection, setActiveSection] = useState("home");
     const [progress, setProgress] = useState(0);
     const [showTop, setShowTop] = useState(false);
     const [welcomePhase, setWelcomePhase] = useState<"show" | "fade" | "gone">("show");
     const copy = content[language];
 
+    // Resolve the current copyright year in the browser to keep prerender output stable.
+    useEffect(() => {
+        queueMicrotask(() => setCopyrightYear(new Date().getFullYear()));
+    }, []);
     // Restore the language preference and track scroll progress/active navigation.
     useEffect(() => {
         const savedLanguage = localStorage.getItem("yb-language");
@@ -175,7 +180,7 @@ export function PortfolioApp() {
 
             <footer className="footer">
                 <div className="shell">
-                    <div className="footer-bottom">{copy.footer}</div>
+                    <div className="footer-bottom">©{copyrightYear ? ` ${new Intl.NumberFormat(language === "ar" ? "ar" : "en", { useGrouping: false }).format(copyrightYear)}` : ""} {copy.footer}</div>
                 </div>
             </footer>
 
