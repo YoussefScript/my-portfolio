@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { experiences, type Copy, type Language } from "@/data/portfolio";
 
 type SectionHeadingProps = {
@@ -78,11 +78,13 @@ export function HeroSection({ copy }: HeroSectionProps) {
     );
 }
 
-function formatExperienceDuration(start: Date, end: Date, isArabic: boolean) {
+function formatExperienceDuration(start: Date, end: Date, isArabic: boolean, useLocalEndMonth = false) {
+    const endYear = useLocalEndMonth ? end.getFullYear() : end.getUTCFullYear();
+    const endMonth = useLocalEndMonth ? end.getMonth() : end.getUTCMonth();
     const months = Math.max(
         1,
-        (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
-            end.getUTCMonth() - start.getUTCMonth() +
+        (endYear - start.getUTCFullYear()) * 12 +
+            endMonth - start.getUTCMonth() +
             1,
     );
     const number = (value: number) => new Intl.NumberFormat(isArabic ? "ar" : "en", { maximumFractionDigits: 1 }).format(value);
@@ -109,12 +111,12 @@ export function AboutSection({ copy, language }: { copy: Copy; language: Languag
             const now = new Date();
             const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
             timer = window.setTimeout(() => {
-                setCurrentDate(new Date());
+                startTransition(() => setCurrentDate(new Date()));
                 scheduleNextMonth();
             }, nextMonth.getTime() - now.getTime() + 50);
         };
 
-        queueMicrotask(() => setCurrentDate(new Date()));
+        startTransition(() => setCurrentDate(new Date()));
         scheduleNextMonth();
         return () => window.clearTimeout(timer);
     }, []);
@@ -145,12 +147,15 @@ export function AboutSection({ copy, language }: { copy: Copy; language: Languag
                         {experiences.map((experience) => {
                             const isArabic = language === "ar";
                             const start = new Date(`${experience.startMonth}-01T00:00:00Z`);
-                            const end = experience.endMonth
+                            const endMonth = experience.endMonth
                                 ? new Date(`${experience.endMonth}-01T00:00:00Z`)
-                                : currentDate ?? start;
-                            const duration = formatExperienceDuration(start, end, isArabic);
+                                : null;
+                            const end = endMonth ?? currentDate;
+                            const duration = end
+                                ? formatExperienceDuration(start, end, isArabic, !endMonth)
+                                : null;
                             const dateFormat = new Intl.DateTimeFormat(isArabic ? "ar" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-                            const period = `${dateFormat.format(start)} – ${experience.endMonth ? dateFormat.format(end) : isArabic ? "الآن" : "Present"}`;
+                            const period = `${dateFormat.format(start)} – ${endMonth ? dateFormat.format(endMonth) : isArabic ? "الآن" : "Present"}`;
 
                             return (
                                 <article className="experience-timeline" key={`${experience.organization}-${experience.startMonth}`}>
@@ -169,7 +174,7 @@ export function AboutSection({ copy, language }: { copy: Copy; language: Languag
     )}
 </div>
                                         <p className="experience-company">{isArabic ? experience.organizationAr : experience.organization}</p>
-                                        <p className="experience-period">{period} · {duration}</p>
+                                        <p className="experience-period">{period}{duration && ` · ${duration}`}</p>
                                         {(isArabic ? experience.descriptionAr : experience.description) && (
                                             <p>{isArabic ? experience.descriptionAr : experience.description}</p>
                                         )}

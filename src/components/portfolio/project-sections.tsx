@@ -22,9 +22,11 @@ import {
     siZod,
 } from "simple-icons";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { SectionHeading } from "./profile-sections";
+
+const ProjectLightbox = dynamic(() => import("./project-lightbox"));
 
 // Import only the brands used in the skills section so the bundle can tree-shake unused icons.
 const toolIcons: Record<string, SimpleIcon> = {
@@ -119,6 +121,7 @@ function ProjectGallery({
     const [closing, setClosing] = useState(false);
     const pointerStart = useRef<number | null>(null);
     const closeTimer = useRef<number | null>(null);
+    const expandButtonRef = useRef<HTMLButtonElement>(null);
     const imageCount = project.screenshots.length;
 
     function openFullscreen() {
@@ -140,26 +143,6 @@ function ProjectGallery({
     function stepImage(direction: -1 | 1) {
         setActiveImage((current) => (current + direction + imageCount) % imageCount);
     }
-
-    useEffect(() => {
-        if (!fullscreen) return;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        const closeOnEscape = (event: KeyboardEvent) => {
-            if (event.key === "Escape") closeFullscreen();
-            if (event.key === "ArrowLeft") {
-                setActiveImage((current) => (current - 1 + imageCount) % imageCount);
-            }
-            if (event.key === "ArrowRight") {
-                setActiveImage((current) => (current + 1) % imageCount);
-            }
-        };
-        window.addEventListener("keydown", closeOnEscape);
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            window.removeEventListener("keydown", closeOnEscape);
-        };
-    }, [fullscreen, imageCount, closing]);
 
     useEffect(() => () => {
         if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
@@ -214,35 +197,24 @@ function ProjectGallery({
                         </div>
                     </>
                 )}
-                <button className="gallery-expand" type="button" onClick={openFullscreen} aria-label={`${copy.openPreview}: ${title}`} title={copy.openPreview}>
+                <button ref={expandButtonRef} className="gallery-expand" type="button" onClick={openFullscreen} aria-label={`${copy.openPreview}: ${title}`} title={copy.openPreview}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></svg>
                 </button>
             </div>
-            {fullscreen && typeof document !== "undefined" && createPortal((
-                <div className={`project-lightbox${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-label={`${copy.previewLabel}: ${title}`} onClick={closeFullscreen}>
-                    <Image
-                        className="lightbox-backdrop-image"
-                        src={imageSource}
-                        alt=""
-                        fill
-                        sizes="100vw"
-                        unoptimized
-                        aria-hidden="true"
-                    />
-                    <div className="lightbox-backdrop-shade" aria-hidden="true" />
-                    <button className="lightbox-close" type="button" onClick={(event) => { event.stopPropagation(); closeFullscreen(); }} aria-label={copy.closePreview}>×</button>
-                    <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
-                        <div className="lightbox-image-wrap">
-                            <Image src={imageSource} alt={altText} fill sizes="85vw" quality={100} unoptimized />
-                            {imageCount > 1 && <>
-                                <button className="gallery-arrow gallery-previous" type="button" onClick={() => stepImage(-1)} aria-label={copy.previousImage}>‹</button>
-                                <button className="gallery-arrow gallery-next" type="button" onClick={() => stepImage(1)} aria-label={copy.nextImage}>›</button>
-                            </>}
-                        </div>
-                        <div className="lightbox-caption"><strong>{title}</strong><span>{String(activeImage + 1).padStart(2, "0")} / {String(imageCount).padStart(2, "0")}</span></div>
-                    </div>
-                </div>
-            ), document.body)}
+            {fullscreen && (
+                <ProjectLightbox
+                    title={title}
+                    imageSource={imageSource}
+                    altText={altText}
+                    activeImage={activeImage}
+                    imageCount={imageCount}
+                    copy={copy}
+                    closing={closing}
+                    onClose={closeFullscreen}
+                    onStepImage={stepImage}
+                    returnFocusRef={expandButtonRef}
+                />
+            )}
         </>
     );
 }
